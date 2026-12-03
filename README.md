@@ -1,6 +1,5 @@
 <img width="60" height="60" alt="Silicon Clear Logo" src="https://github.com/user-attachments/assets/ab6948cc-2fcb-4add-b10e-58f3dbb0c166" />
 
-
 # SiliconClear
 
 ![Platform](https://img.shields.io/badge/platform-macOS%2014.0%2B-0F1014?style=flat-square&logo=apple)
