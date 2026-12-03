@@ -6,6 +6,7 @@
 ![Arch](https://img.shields.io/badge/arch-Apple%20Silicon%20(arm64)-3B63E6?style=flat-square)
 ![Swift](https://img.shields.io/badge/Swift-6.0%20Native%20SwiftUI%2FAppKit-F05138?style=flat-square&logo=swift)
 ![WebView](https://img.shields.io/badge/WebView-None%20(100%25%20Native)-16A34A?style=flat-square)
+[![License: GPL v3](https://img.shields.io/badge/license-GPLv3-0EA5E9?style=flat-square)](LICENSE)
 
 **Native Swift 6** utility built for **Apple Silicon** to inspect APFS storage, track Darwin/Mac VM telemetry, and safely clean caches without Electron or WebView bloat.
 
@@ -166,3 +167,11 @@ rm -rf "$HOME/Applications/SiliconClear.app"
 sudo rm -rf "/Applications/SiliconClear.app"
 sudo pkgutil --forget com.siliconclear.app.pkg 2>/dev/null || true
 ```
+
+---
+
+## License
+
+**SiliconClear** is open-source software licensed under the **GNU General Public License v3.0 (GPL-3.0)**.
+
+Copyright © 2026 [yans-soc](https://github.com/yans-soc). You are free to use, study, modify, and redistribute this software under the terms of the GPL-3.0, provided that any derivative works or redistributed versions remain open-source under the same license. See the [LICENSE](LICENSE) file for the full text.
