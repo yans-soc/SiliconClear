@@ -7,8 +7,8 @@ DEST_APP="/Applications/SiliconClear.app"
 LAUNCH_AGENT="$HOME/Library/LaunchAgents/com.siliconclear.app.plist"
 
 if [[ ! -d "$SOURCE_APP" ]]; then
-    echo "Bundle belum ada di $SOURCE_APP. Jalankan ./scripts/build_app.sh terlebih dahulu."
-    exit 1
+    echo "Bundle belum ada di $SOURCE_APP. Menjalankan build_app.sh terlebih dahulu..."
+    "$ROOT_DIR/scripts/build_app.sh"
 fi
 
 if [[ -e "$DEST_APP" ]]; then
