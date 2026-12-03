@@ -160,7 +160,9 @@ Either click **Uninstall** inside **Settings & Features → Installation & Clean
 
 ```bash
 pkill -x SiliconClear 2>/dev/null || true
-launchctl bootout "gui/$(id -u)" ~/Library/LaunchAgents/com.siliconclear.app.plist 2>/dev/null || true
-rm -f ~/Library/LaunchAgents/com.siliconclear.app.plist
-rm -rf /Applications/SiliconClear.app
+launchctl bootout "gui/$(id -u)/com.siliconclear.app" 2>/dev/null || true
+rm -f "$HOME/Library/LaunchAgents/com.siliconclear.app.plist"
+rm -rf "$HOME/Applications/SiliconClear.app"
+sudo rm -rf "/Applications/SiliconClear.app"
+sudo pkgutil --forget com.siliconclear.app.pkg 2>/dev/null || true
 ```
