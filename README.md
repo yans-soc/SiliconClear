@@ -26,17 +26,26 @@ Native macOS system utility built with **Swift 6, SwiftUI, and AppKit** for Appl
 git clone https://github.com/yans-soc/SiliconClear.git
 cd SiliconClear
 
-# 2. Build arm64 Release .app bundle (strict -warnings-as-errors)
-./scripts/build_app.sh
-
-# 3. Clean install to /Applications (prompts before replacing existing version)
+# 2. Build & clean install to /Applications
 ./scripts/install_app.sh
 
-# 4. Launch SiliconClear
+# 3. Launch SiliconClear
 open /Applications/SiliconClear.app
 ```
 
-> **Note:** `./scripts/install_app.sh` automatically stops any running instance, unloads the previous `LaunchAgent` if present, and asks confirmation before removing an older `/Applications/SiliconClear.app` to prevent stale files.
+### Update / Reinstall
+
+If you have already cloned the repository:
+
+```bash
+cd SiliconClear
+git pull origin main
+pkill -x SiliconClear 2>/dev/null || true
+./scripts/install_app.sh
+open /Applications/SiliconClear.app
+```
+
+> **Note:** `./scripts/install_app.sh` builds the arm64 Release bundle (`./scripts/build_app.sh`), stops any running instance, unloads the previous `LaunchAgent` if present, and asks for confirmation before replacing an older `/Applications/SiliconClear.app`.
 
 ---
 
