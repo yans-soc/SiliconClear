@@ -24,7 +24,7 @@ Native macOS system utility built with **Swift 6, SwiftUI, and AppKit** for Appl
 ```bash
 # 1. Clone repository
 git clone https://github.com/yans-soc/SiliconClear.git
-cd silicon-clear
+cd SiliconClear
 
 # 2. Build arm64 Release .app bundle (strict -warnings-as-errors)
 ./scripts/build_app.sh
