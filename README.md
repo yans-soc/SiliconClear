@@ -62,7 +62,7 @@ Launch `/Applications/SiliconClear.app` to access:
 
 ### 2. Headless CLI Mode
 
-Run directly from Terminal or automation scripts:
+Run directly from Terminal or automation scripts (see full reference in [docs/CLI.md](docs/CLI.md)):
 
 ```bash
 BIN="/Applications/SiliconClear.app/Contents/MacOS/SiliconClear"
@@ -111,6 +111,13 @@ codesign --verify --deep --strict -vv dist/SiliconClear.app
 - **Anti-TOCTOU protection:** Resolves canonical paths (`resolvingSymlinksInPath()`), rejects symlinks (`lstat`), verifies UID ownership, and blocks cross-mount-point targets before every removal.
 - **Never touched:** `/System`, `/usr`, Keychains, `.ssh`, `.gnupg`, browser `Cookies`, `Login Data`, `Bookmarks`, `Preferences`, and iCloud system caches.
 - **Transparent Memory Relief:** Non-root relief only advises SiliconClear's own process allocator (`malloc_zone_pressure_relief`); `/usr/sbin/purge` requires explicit Administrator / Touch ID authorization and flushes inactive disk buffers without touching other apps' active RAM.
+
+---
+
+## Documentation
+
+- [CLI Reference](docs/CLI.md) — Headless commands, examples, and safety guarantees.
+- [Compatibility & QA Report](docs/COMPATIBILITY_REPORT.md) — Apple Silicon (M1–M4) matrix, memory fixtures (8 GB–512 GB), and 8-hour soak results.
 
 ---
 
