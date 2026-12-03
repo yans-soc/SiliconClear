@@ -1,0 +1,115 @@
+# SiliconClear
+
+![Platform](https://img.shields.io/badge/platform-macOS%2014.0%2B-0F1014?style=flat-square&logo=apple)
+![Arch](https://img.shields.io/badge/arch-Apple%20Silicon%20(arm64)-3B63E6?style=flat-square)
+![Swift](https://img.shields.io/badge/Swift-6.0%20Native%20SwiftUI%2FAppKit-F05138?style=flat-square&logo=swift)
+![WebView](https://img.shields.io/badge/WebView-None%20(100%25%20Native)-16A34A?style=flat-square)
+
+Native macOS system utility built with **Swift 6, SwiftUI, and AppKit** for Apple Silicon Macs (M1–M6 architecture target). Zero Electron, zero WebView — direct Darwin/Mach VM telemetry, APFS storage inspection, and safety-classified cache cleanup with Dark & Light Mode.
+
+---
+
+## Requirements
+
+- **Hardware:** Apple Silicon Mac (`arm64`)
+- **OS:** macOS 14.0 (Sonoma) or newer
+- **Toolchain (build from source):** Swift 6.0+ / Xcode Command Line Tools (`xcode-select --install`)
+
+---
+
+## Quick Start (Build & Install)
+
+```bash
+# 1. Clone repository
+git clone https://github.com/<your-org>/silicon-clear.git
+cd silicon-clear
+
+# 2. Build arm64 Release .app bundle (strict -warnings-as-errors)
+./scripts/build_app.sh
+
+# 3. Clean install to /Applications (prompts before replacing existing version)
+./scripts/install_app.sh
+
+# 4. Launch SiliconClear
+open /Applications/SiliconClear.app
+```
+
+> **Note:** `./scripts/install_app.sh` automatically stops any running instance, unloads the previous `LaunchAgent` if present, and asks confirmation before removing an older `/Applications/SiliconClear.app` to prevent stale files.
+
+---
+
+## Usage
+
+### 1. Desktop GUI, Menu Bar & Floating Overlay
+
+Launch `/Applications/SiliconClear.app` to access:
+- **Auto Scan & Cleaner** — Classifies caches into `Safe`, `Active App`, and `Review` tiers, with **Dry Run** simulation before deleting.
+- **Storage Analyzer** — APFS volume metrics and Large Files finder (`>= 100 MB`, review-only).
+- **RAM & Pressure** — Live Mach VM counters (`Active`, `Wired`, `Compressed`, `Purgeable`), Swap monitoring, live Pressure Timeline chart, and Top Memory Processes.
+- **Settings & Features** — Instant **Dark Mode / Light Mode** switcher (persisted, zero white flash), 10 accent presets, Floating Overlay pinning/corner anchor, `LaunchAgent` login auto-start, and Clean Reinstall/Uninstall.
+- **Menu Bar Popover & Floating Overlay** — Always-accessible telemetry and quick actions synchronized in real time.
+
+### 2. Headless CLI Mode
+
+Run directly from Terminal or automation scripts:
+
+```bash
+BIN="/Applications/SiliconClear.app/Contents/MacOS/SiliconClear"
+
+# Print live Apple Silicon RAM, Memory Pressure, Swap & APFS Disk stats
+"$BIN" --status
+
+# Scan junk & classify safety tiers (read-only, no deletion)
+"$BIN" --scan
+
+# Simulate safe cleanup without modifying any files
+"$BIN" --clean-safe --dry-run
+
+# Execute cleanup on Safe (auto-clear eligible) items only
+"$BIN" --clean-safe
+
+# Show CLI help
+"$BIN" --help
+```
+
+---
+
+## Development & Verification
+
+```bash
+# Run Swift debug build
+swift build
+
+# Run full automated test suite (safety, TOCTOU, memory fixtures 8 GB–512 GB, persistence)
+swift test
+
+# Run 8-hour stability soak monitor against dist/SiliconClear.app
+./scripts/soak_monitor.sh 8 60
+
+# Verify Mach-O arm64 binary, minOS 14.0 & code signature
+file dist/SiliconClear.app/Contents/MacOS/SiliconClear
+otool -l dist/SiliconClear.app/Contents/MacOS/SiliconClear | grep -A 6 LC_BUILD_VERSION
+codesign --verify --deep --strict -vv dist/SiliconClear.app
+```
+
+---
+
+## Safety & Privacy Invariants
+
+- **Allowlist-only deletion:** Only operates within user-owned cache, log, temp, trash, and dev-cache directories.
+- **Anti-TOCTOU protection:** Resolves canonical paths (`resolvingSymlinksInPath()`), rejects symlinks (`lstat`), verifies UID ownership, and blocks cross-mount-point targets before every removal.
+- **Never touched:** `/System`, `/usr`, Keychains, `.ssh`, `.gnupg`, browser `Cookies`, `Login Data`, `Bookmarks`, `Preferences`, and iCloud system caches.
+- **Transparent Memory Relief:** Non-root relief only advises SiliconClear's own process allocator (`malloc_zone_pressure_relief`); `/usr/sbin/purge` requires explicit Administrator / Touch ID authorization and flushes inactive disk buffers without touching other apps' active RAM.
+
+---
+
+## Uninstall
+
+Either click **Uninstall** inside **Settings & Features → Installation & Clean Reinstall**, or run:
+
+```bash
+pkill -x SiliconClear 2>/dev/null || true
+launchctl bootout "gui/$(id -u)" ~/Library/LaunchAgents/com.siliconclear.app.plist 2>/dev/null || true
+rm -f ~/Library/LaunchAgents/com.siliconclear.app.plist
+rm -rf /Applications/SiliconClear.app
+```
