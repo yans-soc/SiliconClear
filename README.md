@@ -7,7 +7,7 @@
 ![Swift](https://img.shields.io/badge/Swift-6.0%20Native%20SwiftUI%2FAppKit-F05138?style=flat-square&logo=swift)
 ![WebView](https://img.shields.io/badge/WebView-None%20(100%25%20Native)-16A34A?style=flat-square)
 
-Native macOS system utility built with **Swift 6, SwiftUI, and AppKit** for Apple Silicon. Zero Electron, zero WebView, direct Darwin / Mac VM telemetry, APFS storage inspection, and safety classified cache cleanup.
+**Native Swift 6** utility built for **Apple Silicon** to inspect APFS storage, track Darwin/Mac VM telemetry, and safely clean caches without Electron or WebView bloat.
 
 ---
 
