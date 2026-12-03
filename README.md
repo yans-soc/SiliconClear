@@ -11,6 +11,39 @@ Native macOS system utility built with **Swift 6, SwiftUI, and AppKit** for Appl
 
 ---
 
+## UI Showcase
+
+SiliconClear defaults to **Dark Mode** and supports instant **Light Mode** switching with 10 synchronized accent themes across the Dashboard, Menu Bar Popover, and Floating Overlay.
+
+| Dark Mode | Light Mode |
+| :---: | :---: |
+| ![RAM & Pressure — Dark](docs/screenshots/dark-01-ram-pressure.jpg) | ![RAM & Pressure — Light](docs/screenshots/light-01-ram-pressure.jpg) |
+| **RAM & Memory Pressure** | **RAM & Memory Pressure** |
+| ![Auto Scan & Cleaner — Dark](docs/screenshots/dark-03-cleaner.jpg) | ![Auto Scan & Cleaner — Light](docs/screenshots/light-03-cleaner.jpg) |
+| **Auto Scan & Cleaner** | **Auto Scan & Cleaner** |
+| ![Storage Analyzer — Dark](docs/screenshots/dark-04-storage.jpg) | ![Storage Analyzer — Light](docs/screenshots/light-04-storage.jpg) |
+| **Storage & Large Files** | **Storage & Large Files** |
+| ![Settings & Features — Dark](docs/screenshots/dark-02-settings-features.jpg) | ![Settings & Features — Light](docs/screenshots/light-02-settings-features.jpg) |
+| **Settings & Features (10 Themes)** | **Settings & Features (10 Themes)** |
+
+<details>
+<summary><strong>More Views: Cleaning History, Floating Overlay & Menu Bar Popover</strong></summary>
+
+<br>
+
+| Dark Mode | Light Mode |
+| :---: | :---: |
+| ![Cleaning History — Dark](docs/screenshots/dark-05-history.jpg) | ![Cleaning History — Light](docs/screenshots/light-05-history.jpg) |
+| **Cleaning History** | **Cleaning History** |
+| ![Floating Overlay — Dark](docs/screenshots/dark-06-floating-overlay.jpg) | ![Floating Overlay — Light](docs/screenshots/light-06-floating-overlay.jpg) |
+| **Floating Status Overlay** | **Floating Status Overlay** |
+| ![Menu Bar Popover — Dark](docs/screenshots/dark-07-menubar-popover.jpg) | ![Menu Bar Popover — Light](docs/screenshots/light-07-menubar-popover.jpg) |
+| **Menu Bar Popover** | **Menu Bar Popover** |
+
+</details>
+
+---
+
 ## Requirements
 
 - **Hardware:** Apple Silicon Mac (`arm64`)
